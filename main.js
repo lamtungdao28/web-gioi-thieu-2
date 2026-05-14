@@ -19,6 +19,8 @@ reveals.forEach(el => revealObserver.observe(el));
 
   const tabs = section.querySelectorAll('.sk-tab');
   const panels = section.querySelectorAll('.sk-panel');
+  const cta = section.querySelector('.sk-cta');
+  const registerForm = section.querySelector('#sk-register-form');
 
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
@@ -35,6 +37,13 @@ reveals.forEach(el => revealObserver.observe(el));
       if (panel) panel.classList.add('active');
     });
   });
+
+  if (cta && registerForm) {
+    cta.addEventListener('click', function (event) {
+      event.preventDefault();
+      registerForm.classList.add('active');
+    });
+  }
 })();
 (function () {
   // Touch / click support for mobile: toggle active class
