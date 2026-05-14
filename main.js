@@ -11,6 +11,26 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 
 reveals.forEach(el => revealObserver.observe(el));
+
+(function () {
+  const video = document.querySelector('.video-embed video');
+  if (!video) return;
+
+  const videoObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        video.play().catch(() => {
+          // Some browsers still block autoplay until the user interacts.
+        });
+      } else {
+        video.pause();
+      }
+    });
+  }, { threshold: 0.5 });
+
+  videoObserver.observe(video);
+})();
+
 (function () {
   // Scope everything inside this section so it never conflicts
   // with other elements on the page

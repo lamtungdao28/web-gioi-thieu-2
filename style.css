@@ -812,10 +812,13 @@ nav {
   padding: 80px 60px;
   position: relative;
   overflow: hidden;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 48px;
+  gap: 24px;
+  text-align: center;
 }
 
 .video-card::before {
@@ -834,26 +837,9 @@ nav {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 24px;
-}
-
-.video-image-box {
-  position: relative;
-  z-index: 1;
   width: 100%;
-  aspect-ratio: 1;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, .14);
-  background: rgba(255, 255, 255, .06);
-  box-shadow: 0 18px 54px rgba(0, 0, 0, .28);
-}
-
-.video-image-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 .video-tag {
@@ -880,6 +866,24 @@ nav {
 .video-sub {
   color: rgba(255, 255, 255, .55);
   font-size: .9rem;
+}
+
+.video-embed {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, .26);
+}
+
+.video-embed video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .play-btn {
@@ -926,12 +930,7 @@ nav {
 
 @media (max-width: 900px) {
   .video-card {
-    grid-template-columns: 1fr;
     padding: 56px 28px;
-  }
-
-  .video-image-box {
-    max-width: 360px;
   }
 }
 
@@ -993,12 +992,14 @@ nav {
   font-family: var(--font-display);
   font-size: clamp(28px, 4vw, 48px);
   font-weight: 700;
-  margin-bottom: 20px;
+  /* margin-bottom: 5px; */
 }
 
 .minigame-title em {
   color: var(--green-mid);
   font-style: italic;
+  font-size: 52px;
+  ;
 }
 
 .minigame-body {
@@ -1993,6 +1994,7 @@ footer {
 
 /* ─── Site Responsive: Tablet & Mobile ───────────────────── */
 @media (max-width: 1024px) {
+
   .container,
   .sk-container,
   .tl2-container {
@@ -2061,12 +2063,13 @@ footer {
     gap: 36px;
   }
 
-  .footer-inner > div:first-child {
+  .footer-inner>div:first-child {
     grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 768px) {
+
   .container,
   .sk-container,
   .tl2-container {
@@ -2189,10 +2192,6 @@ footer {
     gap: 32px;
   }
 
-  .video-image-box {
-    max-width: 100%;
-  }
-
   .minigame-card {
     font-size: 3.5rem;
   }
@@ -2230,6 +2229,7 @@ footer {
 }
 
 @media (max-width: 480px) {
+
   .container,
   .sk-container,
   .tl2-container {
