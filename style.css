@@ -240,6 +240,7 @@ nav {
 
 .nav-links {
   display: flex;
+  align-items: center;
   gap: 36px;
 }
 
@@ -271,6 +272,42 @@ nav {
 
 .nav-links a:hover::after {
   transform: scaleX(1);
+}
+
+.nav-links .nav-cart {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(240, 192, 64, .45);
+  border-radius: 50%;
+  color: var(--gold-light);
+  background: rgba(255, 255, 255, .08);
+  transition: color .2s, background .2s, border-color .2s, transform .2s;
+}
+
+.nav-links .nav-cart::after {
+  display: none;
+}
+
+.nav-links .nav-cart svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-links .nav-cart:hover,
+.nav-links .nav-cart:focus-visible {
+  color: var(--green-deep);
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  transform: translateY(-1px);
+  outline: none;
 }
 
 /* ─── HERO ───────────────────────────────────────────────── */
